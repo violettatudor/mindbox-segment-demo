@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<title>Mindbox — Сегментация клиентов</title>
+<style>
+  body {
+    font-family: Inter, Arial, sans-serif;
+    background: #f6f7f9;
+    padding: 40px;
+  }
+  .container {
+    max-width: 900px;
+    margin: auto;
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+  }
+  h1 {
+    font-size: 20px;
+    margin-bottom: 20px;
+  }
+  .rule-group {
+    border-left: 3px solid #d0d5dd;
+    padding-left: 16px;
+    margin: 12px 0;
+  }
+  .condition {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  select, input {
+    padding: 6px 8px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+  }
+  .logic {
+    font-size: 12px;
+    font-weight: 600;
+    color: #667085;
+    margin: 8px 0;
+  }
+  .or {
+    border-left-color: #7f56d9;
+  }
+  .label {
+    font-size: 12px;
+    color: #475467;
+    margin-bottom: 4px;
+  }
+</style>
+</head>
+
+<body>
+<div class="container">
+  <h1>Сегмент: Девушки с email или телефоном</h1>
+
+  <div class="rule-group">
+    <div class="condition">
+      <select>
+        <option>Пол</option>
+      </select>
+      <select>
+        <option>равно</option>
+      </select>
+      <select>
+        <option>Женский</option>
+      </select>
+    </div>
+
+    <div class="logic">И</div>
+
+    <div class="rule-group or">
+      <div class="logic">ИЛИ</div>
+
+      <div class="condition">
+        <select>
+          <option>Email</option>
+        </select>
+        <select>
+          <option>заполнен</option>
+        </select>
+      </div>
+
+      <div class="condition">
+        <select>
+          <option>Телефон</option>
+        </select>
+        <select>
+          <option>заполнен</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <hr style="margin:32px 0">
+
+  <h1>Сегмент: Возраст + пол + email</h1>
+
+  <div class="rule-group">
+    <div class="condition">
+      <select>
+        <option>Email</option>
+      </select>
+      <select>
+        <option>заполнен</option>
+      </select>
+    </div>
+
+    <div class="logic">И</div>
+
+    <div class="rule-group or">
+      <div class="logic">ИЛИ</div>
+
+      <div class="rule-group">
+        <div class="condition">
+          <select><option>Пол</option></select>
+          <select><option>равно</option></select>
+          <select><option>Женский</option></select>
+        </div>
+        <div class="condition">
+          <select><option>Возраст</option></select>
+          <select><option>между</option></select>
+          <input placeholder="25">
+          <input placeholder="35">
+        </div>
+      </div>
+
+      <div class="rule-group">
+        <div class="condition">
+          <select><option>Пол</option></select>
+          <select><option>равно</option></select>
+          <select><option>Мужской</option></select>
+        </div>
+        <div class="condition">
+          <select><option>Возраст</option></select>
+          <select><option>между</option></select>
+          <input placeholder="18">
+          <input placeholder="45">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
